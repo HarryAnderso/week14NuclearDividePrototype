@@ -21,7 +21,7 @@ public class codeManager : MonoBehaviour
        P0K3,
     };
 
-     ReactorState ReactorOneState;
+    public ReactorState ReactorOneState;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
