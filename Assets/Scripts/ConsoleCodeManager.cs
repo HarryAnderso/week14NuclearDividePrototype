@@ -10,14 +10,14 @@ public class codeManager : MonoBehaviour
 
     public actionlist[] Interactables = new actionlist[3];
     public GameObject[] InteractableObjects = new GameObject[3];
-    enum ReactorState
+    public enum ReactorState
     {
        F43H,
        L1L3,
        P0K3,
     };
 
-     ReactorState ReactorOneState;
+    public ReactorState ReactorOneState;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
