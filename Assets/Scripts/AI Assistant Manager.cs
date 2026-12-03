@@ -1,10 +1,10 @@
 using UnityEngine;
 
-public class CodeManager : MonoBehaviour
+public class AIAssistantManager : MonoBehaviour
 {
-    public GameObject ReactorOne;
-    public GameObject ReactorTwo;
-    public GameObject ReactorThree;
+    public float resourceMeter = 100;
+    public float resourceCost = 10;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -16,4 +16,6 @@ public class CodeManager : MonoBehaviour
     {
         
     }
+
+
 }

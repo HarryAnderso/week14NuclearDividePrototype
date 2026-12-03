@@ -8,13 +8,13 @@ public class CodeManager : MonoBehaviour
 
 
 
-    enum ReactorState
+    public enum ReactorState
     {
-        82F7,
-        44K0,
-        12D3,
-        2O06,
-    }
+        a82F7,
+        a44K0,
+        a12D3,
+        a2O06,
+    };
 
     public ReactorState ReactorOneCurrentState;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
