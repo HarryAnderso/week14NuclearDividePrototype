@@ -988,6 +988,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 240961577}
   m_CullTransparentMesh: 1
+--- !u!1 &288018046 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: cbe100c7d902f14418932b0ba6f78b9f, type: 3}
+  m_PrefabInstance: {fileID: 1599502299}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &303871549
 GameObject:
   m_ObjectHideFlags: 0
@@ -3459,9 +3464,8 @@ GameObject:
   - component: {fileID: 878112069}
   - component: {fileID: 878112068}
   - component: {fileID: 878112067}
-  - component: {fileID: 878112070}
   m_Layer: 3
-  m_Name: Sphere
+  m_Name: Right Eye
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3561,19 +3565,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 878112065}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
---- !u!114 &878112070
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 878112065}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0cf7b59dcd24139409d0f827457ec3b6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeTracker
-  objectToLookAt: {fileID: 1392447630}
 --- !u!1 &961053259
 GameObject:
   m_ObjectHideFlags: 0
@@ -3715,9 +3706,8 @@ GameObject:
   - component: {fileID: 962401196}
   - component: {fileID: 962401195}
   - component: {fileID: 962401194}
-  - component: {fileID: 962401197}
   m_Layer: 3
-  m_Name: Sphere (1)
+  m_Name: Left Eye
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3817,19 +3807,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 962401192}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
---- !u!114 &962401197
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 962401192}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0cf7b59dcd24139409d0f827457ec3b6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeTracker
-  objectToLookAt: {fileID: 1392447630}
 --- !u!1 &1001942306
 GameObject:
   m_ObjectHideFlags: 0
@@ -5806,13 +5783,55 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: cbe100c7d902f14418932b0ba6f78b9f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 962401193}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: cbe100c7d902f14418932b0ba6f78b9f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1599502301}
   m_SourcePrefab: {fileID: 100100000, guid: cbe100c7d902f14418932b0ba6f78b9f, type: 3}
 --- !u!4 &1599502300 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: cbe100c7d902f14418932b0ba6f78b9f, type: 3}
   m_PrefabInstance: {fileID: 1599502299}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1599502301
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 288018046}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cf7b59dcd24139409d0f827457ec3b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeTracker
+  objectToLookAt: {fileID: 1392447630}
+  rightEye: {fileID: 878112066}
+  leftEye: {fileID: 962401193}
+  curve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 2
+      outSlope: 2
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1629769821
 GameObject:
   m_ObjectHideFlags: 0
@@ -5841,7 +5860,7 @@ Transform:
   m_GameObject: {fileID: 1629769821}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.012500286, z: 0.4462484}
+  m_LocalPosition: {x: 0, y: 0, z: 0.4462484}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 1
   m_Children: []
