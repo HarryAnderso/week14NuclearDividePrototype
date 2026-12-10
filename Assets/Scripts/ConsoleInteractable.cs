@@ -8,7 +8,7 @@ public class ConsoleInteractable : MonoBehaviour
     public int CurrentValue;
 
     public bool clicked;
-
+    //order right now is unused but still tracked
     public int order;
     public GameObject itself;
 
@@ -33,6 +33,7 @@ public class ConsoleInteractable : MonoBehaviour
 
     public void OnMouseDown()
     {
+        //prevents the player from clicking the same button twice in a row and changing the order of the code
         if (clicked == false)
         {
             order = codemanager.GetComponent<codeManager>().order;
