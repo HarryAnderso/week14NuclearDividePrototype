@@ -20,7 +20,7 @@ public class ConsoleInteractable : MonoBehaviour
         if (itself.TryGetComponent(out Button button))
         {
             //adds a click listner for each type button
-            Debug.Log(index);
+            //Debug.Log(index);
             button.onClick.AddListener(() => itself.GetComponent<ConsoleInteractable>().OnMouseDown());
         }
     }

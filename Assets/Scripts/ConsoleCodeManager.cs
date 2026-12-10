@@ -52,11 +52,13 @@ public class codeManager : MonoBehaviour
             if (InteractableObjects[i].TryGetComponent(out Button button))
             {
                 //adds a click listner for each type button
-                Debug.Log(i);
+                //Debug.Log(i);
                 //button.onClick.AddListener(() =>BtInteractable(Interactables[i].interactable.GetComponent<ConsoleInteractable>().index));
             }
 
         }
+
+        CodeSetter();
     }
 
     // Update is called once per frame
@@ -103,10 +105,18 @@ public class codeManager : MonoBehaviour
 
             for (int q = 0; q < Interactables.Length; q++)
             {
-                tempsol[q] = new Vector2(q, Random.Range(0, 2));
+                Vector2 tempsolutionv = new Vector2(q, Random.Range(0, 2));
+                tempsol.Add(tempsolutionv);
             }
 
             codeSolutions[codeSetterIndex].solutions = tempsol;
+
+            
+
+            foreach (Vector2 solution in codeSolutions[codeSetterIndex].solutions)
+            {
+                Debug.Log(solution.x + " " +solution.y);
+            }
 
             codeSetterIndex++;
         }
@@ -115,7 +125,7 @@ public class codeManager : MonoBehaviour
 
     public void PickCode()
     {
-
+        
     }
 }
 public class actionlist
