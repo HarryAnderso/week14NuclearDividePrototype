@@ -22,7 +22,7 @@ public class codeManager : MonoBehaviour
 
     public TMP_Text codeDisplay;
 
-
+    public GameObject manu;
 
     public int codeindex;
 
@@ -152,6 +152,9 @@ public class codeManager : MonoBehaviour
             }
             //this log just displays the solution for each code, remove it once the manual works
             Debug.Log(codeSolutions[codeSetterIndex].code + " 1:" + codeSolutions[codeSetterIndex].solutions[0].y + " 2:" + codeSolutions[codeSetterIndex].solutions[1].y + " 3:" + codeSolutions[codeSetterIndex].solutions[2].y + " 4:" + codeSolutions[codeSetterIndex].solutions[3].y + " 5:" + codeSolutions[codeSetterIndex].solutions[4].y + " 6:" + codeSolutions[codeSetterIndex].solutions[5].y);
+            manu.GetComponent<ManualPageTurning>().ManualSetCode(codeSolutions[codeSetterIndex], codeSetterIndex);
+            // manu.ManualSetCode(codeSolutions[codeSetterIndex], codeSetterIndex);
+            
             codeSetterIndex++;
 
             tempsol.Clear();
