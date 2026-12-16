@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.InputSystem;
 
 public class AINavigation : MonoBehaviour
 {
@@ -9,6 +10,10 @@ public class AINavigation : MonoBehaviour
     float searchTimer = 0;
     float searchTimeMin = 1f;
     float searchTimeMax = 4f;
+    float promptRange = 2f;
+    public bool prompted = false;
+    public RectTransform AIPromptRef;
+    Vector3 mousePos = Vector3.zero;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -19,19 +24,34 @@ public class AINavigation : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Vector3.Distance(transform.position, targetDestination) > 0.05f)
+        if (!prompted)
         {
-            transform.position += (targetDestination - transform.position).normalized * moveSpeed * Time.deltaTime;
-        }
-        else
-        {
-            if (searchTimer > 0)
+            mousePos = new Vector3((Mouse.current.position.ReadValue().x - Screen.width / 2) / Screen.width * 17f, 0, (Mouse.current.position.ReadValue().y) / Screen.height * 9.5f);
+            if (Mouse.current.leftButton.wasPressedThisFrame)
             {
-                searchTimer -= Time.deltaTime;
+                
+                if (Vector3.Distance(mousePos, transform.position) < promptRange)
+                {
+                    prompted = true;
+                    AIPromptRef.anchoredPosition = new Vector2(Mathf.Clamp(Mouse.current.position.ReadValue().x, 100, 600), Mathf.Clamp(Mouse.current.position.ReadValue().y, 50, 350));
+                    AIPromptRef.gameObject.SetActive(true);
+                }
+            }
+
+            if (Vector3.Distance(transform.position, targetDestination) > 0.05f)
+            {
+                transform.position += (targetDestination - transform.position).normalized * moveSpeed * Time.deltaTime;
             }
             else
             {
-                PickNewDestination();
+                if (searchTimer > 0)
+                {
+                    searchTimer -= Time.deltaTime;
+                }
+                else
+                {
+                    PickNewDestination();
+                }
             }
         }
     }
@@ -44,5 +64,10 @@ public class AINavigation : MonoBehaviour
             searchTimer = Random.Range(searchTimeMin, searchTimeMax);
             targetDestination = hit.position;
         }
+    }
+
+    public void Unprompt()
+    {
+        prompted = false;
     }
 }

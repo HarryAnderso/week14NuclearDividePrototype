@@ -40,6 +40,7 @@ public class codeManager : MonoBehaviour
     List<string> codes = new List<string>() { "F43H", "L1L3", "P0K3" };
     //essentially a double sided list, the first is the code, the second is a vector that tracks the index and the desired value(rn meaning if the button is pressed or not)
     List<CodeSolution> codeSolutions = new List<CodeSolution>();
+    public List<CodeSolution> CodeSolutions => codeSolutions;
     //also unused, but keep it for now
     public ReactorState ReactorOneState;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -61,7 +62,7 @@ public class codeManager : MonoBehaviour
             Interactables[i].interactable.AddComponent<ConsoleInteractable>();
             InteractableObjects[i].GetComponent<ConsoleInteractable>().index = i;
             //sphagetti code dictates that ConsoleInteractable needs a reference to itself, so this is how I do it
-            InteractableObjects[i].GetComponent<ConsoleInteractable>().itself = InteractableObjects[i];
+            //InteractableObjects[i].GetComponent<ConsoleInteractable>().gameObject = InteractableObjects[i];
 
         }
         
@@ -81,9 +82,7 @@ public class codeManager : MonoBehaviour
         {
             if (interactable != null)
             {
-                interactable.interactable.GetComponent<ConsoleInteractable>().CurrentValue = 0;
-                interactable.interactable.GetComponent<ConsoleInteractable>().order = 0;
-                interactable.interactable.GetComponent<ConsoleInteractable>().clicked = false;
+                interactable.interactable.GetComponent<ConsoleInteractable>().ResetInteractable();
                 order = 0;
 
             }
