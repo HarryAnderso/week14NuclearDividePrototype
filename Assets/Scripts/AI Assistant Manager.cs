@@ -33,5 +33,10 @@ public class AIAssistantManager : MonoBehaviour
         {
 
         }
+
+        for (int i = 0; i < resourceMeter; i++)
+        {
+            
+        }
     }
 }

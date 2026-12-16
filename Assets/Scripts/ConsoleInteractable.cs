@@ -41,5 +41,12 @@ public class ConsoleInteractable : MonoBehaviour
             clicked = true;
             codemanager.GetComponent<codeManager>().order++;
         }
+        else
+        {
+            codemanager.GetComponent<codeManager>().order--;
+            CurrentValue = 0;
+            clicked = false;
+            order = codemanager.GetComponent<codeManager>().order;
+        }
     }
 }
